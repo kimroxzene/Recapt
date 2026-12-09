@@ -1,0 +1,55 @@
+:root{--motion-fast:150ms;--motion-base:220ms;--motion-ease:cubic-bezier(.2,.75,.25,1)}
+button,nav a{position:relative;isolation:isolate;transition:background var(--motion-fast),border-color var(--motion-fast),color var(--motion-fast),box-shadow var(--motion-base),transform var(--motion-fast) var(--motion-ease)}
+button{overflow:hidden}button:disabled{transform:none!important;box-shadow:none!important}
+button:active:not(:disabled),nav a:active{transform:scale(.97);transition-duration:70ms}
+button.primary{box-shadow:0 2px 4px #0003,inset 0 1px 0 #c7aaff25}
+button.primary:active:not(:disabled){box-shadow:0 1px 2px #0004,inset 0 1px 4px #24113d55}
+nav a .icon{transition:color var(--motion-fast),transform var(--motion-base) var(--motion-ease)}
+nav a.active{box-shadow:inset 2px 0 0 #a58aef}
+nav a:focus-visible,button:focus-visible{outline:2px solid #bdabff;outline-offset:3px}
+input,select,textarea{transition:border-color var(--motion-fast),box-shadow var(--motion-base),background var(--motion-fast)}
+input:focus,select:focus,textarea:focus{border-color:#a78ae5;box-shadow:0 0 0 3px #9170d315}
+.stat,.card{transition:border-color var(--motion-base),box-shadow var(--motion-base)}
+.tablewrap td{transition:background var(--motion-fast)}
+.month-cell{transition:background var(--motion-fast),box-shadow var(--motion-base)}
+.month-cell.selected{transition:background var(--motion-base),box-shadow var(--motion-base)}
+.mini-days button{transition:background var(--motion-fast),color var(--motion-fast),transform var(--motion-fast)}
+.activity-tile{transition:filter var(--motion-fast),box-shadow var(--motion-fast),opacity var(--motion-base),transform var(--motion-base) var(--motion-ease)}
+.activity-date{transition:color var(--motion-fast),background var(--motion-fast)}
+.activity-day:active{transform:scale(.985)!important}
+.activity-tooltip:not([hidden]){animation:tooltip-in 130ms var(--motion-ease) both}
+.overlay:not([hidden]){animation:overlay-in 160ms ease-out both}
+.overlay:not([hidden]) .dialog{animation:dialog-in 220ms var(--motion-ease) both;transform-origin:50% 45%}
+#toast{animation:toast-in 220ms var(--motion-ease) both}
+.chart-svg circle{transition:r var(--motion-fast),fill var(--motion-fast),filter var(--motion-fast)}
+.chart-svg circle:hover{r:5;fill:#d8c9ff;filter:drop-shadow(0 0 5px #9a7dfa88)}
+/* Chart loading is driven by cancellable animations in motion.js. */
+.motion-enter .stat{animation:surface-in 320ms var(--motion-ease) both;animation-delay:calc(var(--card,0)*40ms)}
+.motion-enter .stat:nth-child(2){--card:1}.motion-enter .stat:nth-child(3){--card:2}.motion-enter .stat:nth-child(4){--card:3}
+.click-wave{position:absolute;display:block;width:var(--wave-size);height:var(--wave-size);left:var(--wave-x);top:var(--wave-y);border-radius:50%;background:radial-gradient(circle,#d6c9ff26 0,#d6c9ff15 45%,transparent 70%);pointer-events:none;z-index:0;animation:click-wave 440ms ease-out forwards}
+@media(hover:hover) and (pointer:fine){
+ button:hover:not(:disabled):not(.activity-day):not(.cal-event):not(.agenda-item):not(.textbtn){transform:translateY(-1px);box-shadow:0 3px 10px #0003}
+ button.primary:hover:not(:disabled){border-color:#b093fb;box-shadow:0 4px 15px #7958e82b,inset 0 1px 0 #d7c2ff33}
+ nav a:hover .icon{transform:translateX(2px);color:#c6b3ff}
+ .stat:hover{border-color:#514569;box-shadow:0 5px 20px #0002}
+ .card:hover{border-color:#605078;box-shadow:0 6px 25px #0002}
+ .agenda-item:hover,.cal-event:hover{transform:translateX(2px);box-shadow:0 2px 9px #0002}
+ .mini-days button:hover{transform:translateY(-2px)}
+ .activity-day:hover .activity-tile:not(.unused){transform:translateY(-2px);box-shadow:0 2px 6px #7056d52b}
+ .activity-day:hover .activity-date{color:#d7c7ff;background:#30263f}
+ .textbtn:hover{color:#d1beff}
+}
+@keyframes overlay-in{from{background-color:#07081200;backdrop-filter:blur(0)}to{background-color:#070812bb;backdrop-filter:blur(6px)}}
+@keyframes dialog-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes tooltip-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes toast-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes chart-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes track-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tiles-in{from{opacity:.3;transform:scaleY(.8) translateY(3px)}to{opacity:1;transform:scaleY(1) translateY(0)}}
+@keyframes surface-in{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes click-wave{from{opacity:1;transform:translate(-50%,-50%) scale(.25)}to{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ button:hover,button:active,nav a:active,nav a:hover .icon,.agenda-item:hover,.cal-event:hover,.mini-days button:hover,.activity-day:hover .activity-tile{transform:none!important}
+ .click-wave{display:none!important}
+}

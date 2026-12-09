@@ -1,0 +1,30 @@
+// Local interpretations of the displayed records; no Gemini API connection.
+function insightSpark(){return `<svg class="insight-spark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="sparkSpectrum" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff695f"/><stop offset=".28" stop-color="#c779ed"/><stop offset=".55" stop-color="#608dff"/><stop offset=".78" stop-color="#39c8aa"/><stop offset="1" stop-color="#f2d667"/></linearGradient></defs><path fill="url(#sparkSpectrum)" d="M16 1C18 10 22 14 31 16C22 18 18 22 16 31C14 22 10 18 1 16C10 14 14 10 16 1Z"/></svg>`}
+function chartInterpretation(kind){
+ if(kind==='revenue'){
+  const data=reportData(),total=data.reduce((n,d)=>n+d.value,0),peak=Math.max(...data.map(d=>d.value)),best=data.filter(d=>d.value===peak),active=data.filter(d=>d.value>0).length;
+  return {title:'Recovery performance',scope:`${data[0].label} – ${data.at(-1).label} ${data.at(-1).key.slice(0,4)}`,summary:`Confirmed recoveries generated ${money(total)} in estimated booking value across this ${data.length}-day period.`,facts:[peak?`${best.length>1?'Joint peak':'Peak'}: ${best.slice(0,3).map(d=>d.label).join(', ')}${best.length>3?` and ${best.length-3} other days`:''}, at ${money(peak)}${best.length>1?' each':''}.`:'No recovered booking value was recorded in this period.',`${active} of ${data.length} days recorded a recovery. Daily average: ${money(total/data.length)}.`, 'Values use confirmation dates (PHT). They represent booking value, not collected payments.'],next:total?'Review the strongest days alongside outreach records to identify useful follow-up patterns.':'Start with an available stay and complete a confirmed recovery to populate this chart.'};
+ }
+ if(kind==='utilization'){
+  const total=state.slots.length,r=state.slots.filter(s=>s.status==='Recovered').length,o=openSlots().length,u=state.slots.filter(s=>s.status==='Unfilled').length,value=openSlots().reduce((n,s)=>n+s.value,0);
+  return {title:'Slot utilization',scope:'All tracked stays',summary:`${r} of ${total} tracked stays have been recovered (${total?Math.round(r/total*100):0}%).`,facts:[`${o} slots remain open, representing ${money(value)} in potential booking value.`,`${u} slots closed without a recovery.`, 'Open value is potential capacity and is excluded from recovered revenue.'],next:o?'Review eligible matches for the earliest open stays.':'Add new available capacity to continue the recovery workflow.'};
+ }
+ if(kind==='activity'){
+  const days=activityData(),r=days.reduce((n,d)=>n+d.recovered,0),o=days.reduce((n,d)=>n+d.open,0),open=days.reduce((n,d)=>n+d.openCount,0),peak=Math.max(...days.map(d=>d.recovered)),best=days.filter(d=>d.recovered===peak),next=days.find(d=>d.open>0);
+  return {title:'Booking activity',scope:monthTitle(),summary:`This month contains ${money(r)} in recovered booking value and ${money(o)} in open capacity.`,facts:[peak?`${best.length>1?'Joint strongest day':'Strongest day'}: ${date(best[0].key)}, with ${money(peak)} recovered${best.length>1?` (tied with ${best.length-1} other days)`:''}.`:'No recovered stays in this month.',`${open} stays remain open${next?`; the earliest is ${date(next.key)}`:''}.`,'Tiles use stay dates. Open capacity is not a revenue forecast.'],next:next?'Select an open day in the tile chart to review its stays and matches.':'Use the month controls to review another period.'};
+ }
+ const drafts=state.outreach.filter(o=>o.status==='Draft').length,sent=state.outreach.filter(o=>o.status!=='Draft').length,interested=state.outreach.filter(o=>o.status==='Interested').length,confirmed=state.outreach.filter(o=>o.status==='Confirmed').length,pairs=openSlots().reduce((n,s)=>n+matchList(s).length,0);
+ return {title:'Outreach activity',scope:'Current stage counts · All records',summary:`${sent} outreach records have progressed beyond draft, with ${confirmed} currently confirmed.`,facts:[`${pairs} eligible customer–slot pairs are available. A customer may match multiple slots.`,`${drafts} drafts and ${interested} interested responses currently need follow-up.`,`The chart's Interested stage includes current interested and confirmed records. These counts are not a conversion funnel.`],next:interested?'Review interested responses and complete the business booking requirements before confirming.':drafts?'Review saved drafts before simulating outreach.':'Review matches to start the next invitation.'};
+}
+function openInterpretation(kind){
+ const info=chartInterpretation(kind);
+ modal(`<div class="interpretation-heading">${insightSpark()}<div><div class="interpretation-kicker">${esc(info.scope)} · Rule-based interpretation</div><h2>${esc(info.title)}</h2></div><button class="interpretation-close" aria-label="Close interpretation" onclick="closeModal()">×</button></div><p class="interpretation-summary">${esc(info.summary)}</p><div class="interpretation-facts">${info.facts.map(f=>`<p>${esc(f)}</p>`).join('')}</div><div class="interpretation-next"><span>Suggested next step</span><p>${esc(info.next)}</p></div><div class="interpretation-footer"><small>Demo interpretation · Calculated locally, not connected to Gemini.</small><button class="primary" onclick="closeModal()">Done</button></div>`);
+ $('modal').querySelector('.dialog').classList.add('interpretation-dialog');
+}
+const standardPanel=panel;
+panel=function(title,sub,body,action=''){
+ const kind=body.includes('class="chart-figure"')?'revenue':body.includes('class="donut-layout"')?'utilization':body.includes('class="activity-wrap')?'activity':body.includes('class="track"')?'outreach':null;
+ const tools=kind?`<div class="chart-tools">${action}<button class="interpret-chart" title="Interpret ${esc(title)}" aria-label="Interpret ${esc(title)}" onclick="openInterpretation('${kind}')">${insightSpark()}</button></div>`:action;
+ return standardPanel(title,sub,body,tools);
+};
+if(!window.workspaceBooting)render();

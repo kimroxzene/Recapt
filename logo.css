@@ -1,0 +1,6 @@
+/* Shared transparent master mark; no background crop or colored tile. */
+.brand .logo,.brand .logo-symbol,.journey-mark{
+ background:transparent url('assets/recapt-r-transparent.png') 47% center/160% auto no-repeat!important;
+ border-radius:0;
+ box-shadow:none;
+}

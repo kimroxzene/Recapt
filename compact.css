@@ -1,0 +1,70 @@
+/* Keep the operational overview above the detailed tables on desktop. */
+body[data-page="dashboard"] main>header{height:58px}
+body[data-page="dashboard"] #content{padding:20px 28px 26px;max-width:1700px}
+body[data-page="dashboard"] .heading{min-height:36px;margin-bottom:16px}
+body[data-page="dashboard"] h1{font-size:24px}
+body[data-page="dashboard"] .heading .actions button{min-height:33px;padding:7px 12px}
+body[data-page="dashboard"] .stats{gap:14px;margin-bottom:16px}
+body[data-page="dashboard"] .stats .stat{padding:14px 18px;border-radius:11px}
+body[data-page="dashboard"] .stats .statlabel{min-height:26px;font-size:12px}
+body[data-page="dashboard"] .stats .metric-icon{width:26px;height:26px;border-radius:7px}
+body[data-page="dashboard"] .stats .statvalue{font-size:29px;line-height:1.1;margin:9px 0 6px}
+body[data-page="dashboard"] .stats .stat>small{font-size:11px}
+.dashboard-charts{display:grid;grid-template-columns:minmax(0,2fr) minmax(275px,1fr);gap:16px;margin-bottom:16px;align-items:stretch}
+.dashboard-charts>.panel{margin:0;min-width:0}
+.dashboard-charts .panelhead{padding:12px 17px;min-height:54px;gap:10px}
+.dashboard-charts .panelhead h2{font-size:14px}.dashboard-charts .panelhead p{font-size:10px;margin-top:4px}
+.dashboard-charts .chart-tools{gap:8px}
+.dashboard-charts .line-chart{padding:12px 17px 0}
+.dashboard-charts .chart-total{font-size:23px}.dashboard-charts .chart-total small{font-size:10px;margin-top:4px}
+.dashboard-charts .chart-summary{padding-bottom:4px}
+.dashboard-charts .chart-svg{height:115px}
+.dashboard-charts .chart-footnote{padding:3px 17px 10px;font-size:10px}
+.dashboard-charts .donut-layout{padding:13px 16px 10px;gap:20px}
+.dashboard-charts .donut{width:113px;height:113px}.dashboard-charts .donut:before{inset:12px}
+.dashboard-charts .donut-label{font-size:25px}.dashboard-charts .donut-label small{font-size:10px;margin-top:4px}
+.dashboard-charts .donut-legend{font-size:11px;line-height:2.2;min-width:94px}
+.dashboard-charts .donut-legend b{margin-left:10px}
+.dashboard-charts .capacity-foot{margin:0 17px 12px;padding-top:9px;font-size:10px}
+.dashboard-charts .activity-wrap{padding:12px 17px 10px}
+.dashboard-charts .activity-summary{margin-bottom:12px;gap:28px}
+.dashboard-charts .activity-summary>div>strong{font-size:21px}.dashboard-charts .activity-summary>div>span{margin-top:4px;font-size:10px}
+.dashboard-charts .activity-summary .activity-key{gap:10px}
+.dashboard-charts .activity-key span{font-size:10px!important}
+.dashboard-charts .activity-plot{height:110px;min-width:485px;gap:8px}
+.dashboard-charts .activity-axis{width:34px;padding-bottom:24px;font-size:9px}
+.dashboard-charts .activity-stack{gap:3px}.dashboard-charts .activity-tile{min-height:6px;border-radius:2px}
+.dashboard-charts .activity-columns{gap:4px}.dashboard-charts .activity-day{gap:5px}
+.dashboard-charts .activity-date{font-size:9px;min-width:12px;line-height:18px}
+.dashboard-charts .activity-caption{margin-top:5px;font-size:9px;padding-left:42px;gap:8px}
+.dashboard-charts .activity-tooltip{top:53px;right:17px}
+.dashboard-charts .pipeline{padding:9px 17px 12px}
+.dashboard-charts .flowrow{margin:14px 0;gap:12px}.dashboard-charts .flowrow span{font-size:11px;width:88px}
+.dashboard-charts .compact-note{font-size:10px;margin-top:10px;line-height:1.5}
+body[data-page="dashboard"] .dashboard-lower{gap:16px}
+body[data-page="dashboard"] .dashboard-lower .panelhead{padding:15px 18px;min-height:60px}
+body[data-page="dashboard"] .dashboard-lower td{padding-top:12px;padding-bottom:12px}
+@media(min-width:1450px){.dashboard-charts{grid-template-columns:minmax(0,2.2fr) minmax(310px,1fr)}.dashboard-charts .chart-svg{height:135px}.dashboard-charts .activity-plot{height:126px}}
+@media(max-width:1100px){body[data-page="dashboard"] #content{padding:20px}.dashboard-charts{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr)}.dashboard-charts .donut-layout{gap:12px}.dashboard-charts .donut{width:100px;height:100px}.dashboard-charts .activity-summary{gap:18px}.dashboard-charts .activity-summary .activity-key{display:none}.dashboard-charts .activity-caption{flex-direction:column;gap:3px}.dashboard-charts .activity-plot{min-width:460px}}
+@media(max-width:950px){.dashboard-charts{grid-template-columns:1fr}.dashboard-charts .chart-svg{height:145px}.dashboard-charts .activity-summary .activity-key{display:flex}.dashboard-charts .donut-layout{justify-content:center;gap:35px}.dashboard-charts .donut{width:120px;height:120px}.dashboard-charts .activity-plot{height:140px;min-width:550px}.dashboard-charts .activity-caption{flex-direction:row}.dashboard-charts .capacity-foot{max-width:360px;margin-left:auto;margin-right:auto}}
+@media(max-width:740px){body[data-page="dashboard"] #content{padding:20px 17px}.dashboard-charts{gap:14px}.dashboard-charts .activity-summary{flex-wrap:wrap;gap:15px}.dashboard-charts .activity-summary .activity-key{margin-left:0;flex-direction:row;width:100%}.dashboard-charts .activity-caption{flex-direction:column;padding-left:0}.dashboard-charts .activity-plot{min-width:530px}body[data-page="dashboard"] .stats .stat{padding:14px}body[data-page="dashboard"] .stats .statlabel{min-height:34px}body[data-page="dashboard"] .stats .statvalue{font-size:27px}}
+@media(min-width:951px) and (max-height:850px){
+ body[data-page="dashboard"] #content{padding-top:16px}
+ body[data-page="dashboard"] main>header{height:54px}
+ body[data-page="dashboard"] .heading{margin-bottom:12px}
+ body[data-page="dashboard"] .stats .stat{padding-top:12px;padding-bottom:12px}
+ body[data-page="dashboard"] .stats .statvalue{margin-top:7px;margin-bottom:5px}
+ .dashboard-charts{gap:12px}
+ .dashboard-charts .panelhead{padding-top:10px;padding-bottom:10px;min-height:50px}
+ .dashboard-charts .chart-svg{height:100px}
+ .dashboard-charts .activity-summary{margin-bottom:8px}
+ .dashboard-charts .activity-plot{height:100px}
+ .dashboard-charts .donut{width:105px;height:105px}
+}
+/* Shorter KPI cards across overview, bookings and analytics. */
+body[data-page] .stats .stat{padding:12px 18px;border-radius:11px}
+body[data-page] .stats .statlabel{min-height:25px;line-height:1.3}
+body[data-page] .stats .metric-icon{width:25px;height:25px;border-radius:7px}
+body[data-page] .stats .statvalue{font-size:31px;line-height:1.1;margin:7px 0 5px}
+body[data-page] .stats .stat>small{font-size:11px;line-height:1.45}
+@media(max-width:740px){body[data-page] .stats .stat{padding:12px 14px}body[data-page] .stats .statlabel{min-height:31px}body[data-page] .stats .statvalue{font-size:27px;margin:6px 0 4px}}

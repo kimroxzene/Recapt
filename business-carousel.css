@@ -1,0 +1,78 @@
+
+.business-showcase{padding-top:64px;padding-bottom:65px}
+.business-showcase-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px}
+.business-showcase-top .eyebrow{margin:0;font-size:12px}
+.carousel-toggle{background:transparent;border:1px solid #ffffff24;border-radius:7px;color:#b8aac9;padding:8px 12px;font-size:12px}
+.carousel-toggle:hover{background:#ffffff09;color:#fff}
+.business-carousel{height:560px;position:relative;overflow:hidden;border-radius:20px;border:1px solid #ffffff21;background:#17121e;isolation:isolate}
+.business-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 900ms ease,visibility 900ms;pointer-events:none}
+.business-slide.current{opacity:1;visibility:visible;pointer-events:auto}
+.business-slide>img{width:100%;height:100%;object-fit:cover;transform:scale(1.045);transition:transform 7s linear}
+.business-slide.current>img{transform:scale(1)}
+.business-shade{position:absolute;inset:0;background:linear-gradient(90deg,#100b19dc 0%,#100b1990 44%,#100b1920 100%),linear-gradient(0deg,#100b19dd,transparent 65%)}
+.business-slide-copy{position:absolute;left:48px;bottom:125px;max-width:570px;padding-right:24px}
+.business-slide-copy h2{font-size:clamp(30px,3.6vw,48px);color:#faf7ff;line-height:1.12;letter-spacing:-1.5px}
+.business-slide-copy p{color:#ded5e7;font-size:16px;line-height:1.65;margin-top:18px;max-width:480px}
+.business-photo-credit{position:absolute;right:25px;top:24px;display:flex;align-items:center;gap:16px;padding:9px 12px;background:#100b1980;backdrop-filter:blur(12px);border:1px solid #ffffff24;border-radius:7px;font-size:12px;color:#ede5f4}
+.business-photo-credit a{font-size:11px;text-decoration:underline;text-underline-offset:3px;color:#d1bddf}
+.business-carousel-tabs{position:absolute;bottom:38px;left:48px;z-index:2;display:flex;gap:10px}
+.business-carousel-tabs button{border:1px solid #ffffff35;background:#17101c90;backdrop-filter:blur(12px);color:#d5c9e1;border-radius:7px;padding:12px 19px;transition:background 200ms,border-color 200ms,transform 200ms;font-size:14px}
+.business-carousel-tabs button:hover{background:#493058b0;transform:translateY(-2px)}
+.business-carousel-tabs button[aria-pressed=true]{background:#62407ccc;border-color:#b58bd5;color:#fff}
+.business-showcase .journey-note{font-size:12px;margin-top:14px}
+@media(max-width:760px){.business-showcase{padding-top:40px;padding-bottom:40px}.business-carousel{height:530px;border-radius:14px}.business-showcase-top .eyebrow{font-size:10px;letter-spacing:1px}.carousel-toggle{font-size:11px;padding:7px 9px}.business-slide-copy{left:23px;bottom:120px;right:8px}.business-slide-copy p{font-size:14px}.business-carousel-tabs{left:23px;bottom:30px;gap:7px}.business-carousel-tabs button{font-size:12px;padding:10px 12px}.business-photo-credit{right:15px;left:15px;top:16px;font-size:11px;justify-content:space-between}.business-shade{background:linear-gradient(0deg,#100b19f0 0%,#100b1980 65%,#100b1920)}}
+@media(prefers-reduced-motion:reduce){.business-slide,.business-slide>img{transition:none;transform:none!important}}
+
+.business-slide{opacity:1;visibility:hidden;transform:translateX(calc(var(--slide-direction,1)*-100%));transition:transform 750ms cubic-bezier(.22,.68,.26,1),visibility 750ms;z-index:0}
+.business-slide.leaving{visibility:visible;transform:translateX(calc(var(--slide-direction,1)*100%));z-index:1}
+.business-slide.current{visibility:visible;transform:translateX(0);z-index:2}
+.business-slide>img,.business-slide.current>img{transform:none;transition:none}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:42px;height:52px;display:grid;place-items:center;background:#100b1980;border:1px solid #ffffff38;border-radius:9px;color:#fff;backdrop-filter:blur(12px);transition:background 180ms}
+.carousel-prev{left:16px}.carousel-next{right:16px}.carousel-arrow:hover{background:#67417bbf}
+.carousel-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.business-slide-copy{left:75px;bottom:70px}
+.process{align-items:start}.process-copy{position:sticky;top:125px}
+.process-steps{position:relative;padding-left:0}
+.process-step{position:relative;min-height:42vh;padding:50px 0 50px 0;border:0;gap:24px;opacity:.35;transition:opacity 550ms,transform 550ms;transform:translateY(20px)}
+.process-step:first-child{padding-top:50px}
+.process-step::before{content:'';position:absolute;left:23px;top:98px;bottom:-50px;width:2px;background:#493554}
+.process-step::after{content:'';position:absolute;left:23px;top:98px;bottom:-50px;width:2px;background:#ac83d1;transform:scaleY(0);transform-origin:top;transition:transform 700ms}
+.process-step:last-child::before,.process-step:last-child::after{display:none}
+.process-step .step-icon{position:relative;z-index:1;width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:#24182e;border:1px solid #735286;color:#d2b4f0;transition:background 400ms,box-shadow 400ms}
+.process-step.step-seen{opacity:1;transform:none}.process-step.step-seen::after{transform:scaleY(1)}
+.process-step.step-seen .step-icon{background:#55336c;box-shadow:0 0 0 7px #9a65be10}
+.process-step>div{padding-top:5px}
+@media(max-width:760px){.process-copy{position:static}.process-step{min-height:280px}.business-slide-copy{left:55px;right:28px;bottom:50px}.carousel-prev{left:8px}.carousel-next{right:8px}.carousel-arrow{width:32px;height:44px}.business-photo-credit{flex-wrap:wrap;font-size:10px;gap:6px}}
+@media(prefers-reduced-motion:reduce){.business-slide{transition:none}.process-step{opacity:1;transform:none;transition:none}.process-step::after{transition:none;transform:scaleY(1)}}
+
+/* Compact workflow rhythm with a progressive reveal. */
+.process-step,.process-step:first-child{min-height:0;padding:24px 0;gap:22px;opacity:1;transform:none}
+.process-step::before,.process-step::after{top:72px;bottom:-24px}
+.process-step .step-icon{opacity:.5;transform:scale(.9);transition:transform 650ms cubic-bezier(.16,1,.3,1),opacity 450ms,background 450ms,box-shadow 450ms}
+.process-step>div{opacity:.35;transform:translateX(16px);transition:opacity 600ms ease,transform 650ms cubic-bezier(.16,1,.3,1)}
+.process-step.step-seen>div{opacity:1;transform:translateX(0)}
+.process-step.step-seen .step-icon{opacity:1;transform:scale(1);animation:step-arrive 750ms ease-out both}
+.process-step::after{transition:transform 850ms cubic-bezier(.22,.65,.3,1)}
+.process-step h3{margin-top:3px;margin-bottom:8px}
+.process-step p{margin:0}
+@keyframes step-arrive{0%{box-shadow:0 0 0 0 #ad79d040}65%{box-shadow:0 0 0 12px #ad79d000}100%{box-shadow:0 0 0 6px #9a65be10}}
+@media(max-width:760px){.process-step,.process-step:first-child{padding:22px 0;gap:18px}.process-step::before,.process-step::after{top:70px;bottom:-22px}}
+@media(prefers-reduced-motion:reduce){.process-step>div,.process-step .step-icon{opacity:1;transform:none;transition:none;animation:none!important}.process-step::after{transition:none}}
+
+.business-carousel{height:440px}
+.carousel-arrow,.carousel-arrow:hover{background:transparent;border:0;backdrop-filter:none;box-shadow:none}
+.carousel-arrow svg{filter:drop-shadow(0 2px 4px #000);width:28px;height:28px}
+.carousel-arrow:hover svg{transform:scale(1.12)}
+.business-slide-copy{bottom:45px}
+.process-step{visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity 550ms ease,transform 650ms cubic-bezier(.16,1,.3,1),visibility 550ms}
+.process-step.step-seen{visibility:visible;opacity:1;transform:none}
+@media(max-width:760px){.business-carousel{height:400px}.business-slide-copy{bottom:30px}.business-slide-copy h2{font-size:29px}.business-slide-copy p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.process-step{transition:none;transform:none}}
+
+/* Balance the workflow columns as one composition. */
+.process{align-items:center;column-gap:80px}
+.process-copy{position:static}
+.process-steps{align-self:center}
+.process-step .step-icon{align-self:flex-start}
+.process-step>div{min-width:0}
+@media(max-width:760px){.process{gap:30px}.process-steps{align-self:stretch}}

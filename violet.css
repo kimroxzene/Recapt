@@ -1,0 +1,38 @@
+/* Rich violet treatment for marketing and subscription surfaces. */
+body.landing-page{background:#100b19;color:#f4edf9;--muted:#b4a5c0;--border:#382542;--purple:#c2a0e8}
+.landing-page .ambient-field{background:#100b19}.landing-page .ambient-field:before{background:radial-gradient(ellipse,#793da4,transparent 65%);opacity:.21}.landing-page .ambient-field:after{background:radial-gradient(ellipse,#432980,transparent 65%);opacity:.23}
+.landing-page .site-header{background:#140b20e8;border-bottom-color:#6241772b}
+.landing-page .brand small{color:#b29dbd}.landing-page .site-links{color:#bca9cb}
+.landing-page .button{background:linear-gradient(135deg,#65358f,#472268);border-color:#8654ac;box-shadow:inset 0 1px 0 #d7acff15,0 4px 14px #0c06194d}
+.landing-page .button:hover{background:linear-gradient(135deg,#7c43a8,#5c2a82);border-color:#b17bd3;box-shadow:0 7px 24px #69328a4d}
+.landing-page .button.secondary{background:#261432;border-color:#543261;color:#ddc8ed}
+.landing-page .button.secondary:hover{background:#382043;border-color:#88569d}
+.landing-page .pill{background:#291637;border-color:#653876;color:#d7b6ed}.landing-page h1 em{color:#c39be9}
+.landing-page .hero-note,.landing-page .industry-strip>span{color:#947da6}
+.landing-page .industry-strip{border-color:#402749}.landing-page .industry-strip b{color:#c8b3d6}
+.landing-page .recovery-float{background:#29172fe8;border-color:#704482;box-shadow:0 20px 55px #08030e70}
+.landing-page .journey-sticky{background:radial-gradient(ellipse at 15% 50%,#6734782b,transparent 60%)}
+.landing-page .journey-controls button{background:#281432;border-color:#5a316a;color:#bda4d0}.landing-page .journey-controls button[aria-pressed="true"]{background:#54296d;border-color:#9a66b4;color:#efd9fc}
+.landing-page .hero-photo,.landing-page .journey-scene figure{border-color:#704885}
+.landing-page .product-preview{background:linear-gradient(145deg,#32203f,#1c1128);border-color:#644675;box-shadow:0 24px 65px #08030c40}
+.landing-page .preview-stats>div{background:#43264b42;border-color:#65406f}
+.landing-page .preview-top,.landing-page .preview-chart{border-color:#5b3c6d}
+.landing-page .step-icon{background:#392044;border-color:#794789;color:#dbb4ef}
+.landing-page .pricing-section{background:linear-gradient(180deg,#190e24,#21112e 55%,#170d21);border-top:1px solid #58316970;border-bottom:1px solid #58316970}
+.landing-page .pricing-intro .eyebrow{color:#c59bdd}
+.landing-page .price-card{background:linear-gradient(145deg,#2a1737,#21102d);border-color:#5e356f;box-shadow:inset 0 1px 0 #e5b3ff09,0 12px 35px #08040b30}
+.landing-page .price-card:nth-child(3){background:linear-gradient(145deg,#261437,#190e28);border-color:#57336b}
+.landing-page .price-card.featured{background:linear-gradient(155deg,#482454,#2e153f 55%,#271136);border-color:#b47cd1;box-shadow:inset 0 1px 0 #e1b4f52b,0 0 35px #9d5bc516,0 18px 45px #09031138}
+.landing-page .price-card:hover{border-color:#a970c2;box-shadow:0 18px 40px #0b041d55,0 0 24px #9b4fb615}
+.landing-page .price-card .recommended{background:#6a367f;border-color:#aa6fc3;color:#f2d8ff}
+.landing-page .price-value{color:#f5e9fc}.landing-page .price-value small{color:#b79bc7}
+.landing-page .price-card ul{border-color:#654070;color:#d7c0e2}.landing-page .price-card li::before{color:#c598dd}.landing-page .price-card .future{color:#b197bf}
+.landing-page .pricing-disclaimer{color:#b294c4}.landing-page .faq-list details{border-color:#4a2c57}
+.landing-page .final-cta{background:radial-gradient(ellipse at bottom,#65367955,transparent 75%)}
+.landing-page .site-footer,.landing-page .photo-credits{border-color:#41244d}
+.landing-page .motion-toggle{background:#21112e80;border-color:#614174;color:#cbb0dd}
+body[data-page="plans"] .card{background:linear-gradient(145deg,#2b1836,#201329);border-color:#603a70}
+body[data-page="plans"] .card.featured{background:linear-gradient(145deg,#472452,#2b1639);border-color:#b080cc}
+.landing-page .pricing-grid-two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1040px;margin-inline:auto}.landing-page .pricing-comparison{max-width:1040px;margin:58px auto 0}.landing-page .pricing-comparison h3{font-size:24px;margin:0 0 12px}.landing-page .pricing-comparison>p{color:#bba9c7;max-width:800px;line-height:1.65}.landing-page .comparison-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #553363;border-radius:12px;overflow:hidden;margin-top:22px}.landing-page .comparison-grid>*{padding:14px 18px;border-bottom:1px solid #ffffff12;color:#ded2e7}.landing-page .comparison-grid>*:nth-child(4n+1),.landing-page .comparison-grid>*:nth-child(4n+2){background:#ffffff08}.landing-page .comparison-grid strong{background:#321d3e;color:#f7edff;font-size:16px}@media(max-width:760px){.landing-page .pricing-grid-two{grid-template-columns:1fr}.landing-page .comparison-grid>*{padding:11px;font-size:13px}}
+.landing-page .pricing-more{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;margin:0 auto;cursor:pointer;list-style:none;color:#dcc5e9;font-size:15px;padding:10px 20px;border:1px solid #694377;border-radius:30px}.landing-page .pricing-more::-webkit-details-marker{display:none}.landing-page .pricing-more span:first-child{font-size:23px;letter-spacing:3px;line-height:20px}.landing-page .pricing-more:hover{background:#ffffff0b}.landing-page .pricing-more:focus-visible{outline:2px solid #c59bdd;outline-offset:4px}.landing-page .pricing-comparison[open] .pricing-more{margin-bottom:28px}
+.landing-page .price-card{position:relative}.landing-page .plan-menu{position:absolute;right:22px;top:24px;width:36px;height:36px;background:transparent;border:0;border-radius:8px;color:#d9c3e6;font-size:28px;line-height:1;cursor:pointer}.landing-page .plan-menu:hover{background:#ffffff12}.plan-info-dialog{position:fixed;inset:0;margin:auto;width:min(480px,calc(100vw - 40px));max-height:85vh;overflow:auto;padding:32px;background:#271b31;color:#eee3f5;border:1px solid #735083;border-radius:18px;box-sizing:border-box}.plan-info-dialog::backdrop{background:#09050dbb;backdrop-filter:blur(5px)}.plan-info-dialog h2{font-size:24px;margin:0 30px 24px 0}.plan-info-close{position:absolute;right:16px;top:14px;background:transparent;color:#cbb9d6;border:0;font-size:28px;cursor:pointer}.plan-info-dialog ul{list-style:none;padding:0;margin:0;display:grid;gap:16px}.plan-info-dialog li{display:flex;gap:12px;font-size:16px;line-height:1.5}.plan-info-dialog li span{color:#c28ee0;flex-shrink:0}

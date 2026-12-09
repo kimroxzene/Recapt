@@ -1,0 +1,33 @@
+/* Dark glass surfaces, with enough opacity to keep metric text crisp. */
+.stats{gap:18px;isolation:isolate}
+.stats .stat{
+ --glass-accent:166,137,255;
+ position:relative;isolation:isolate;padding:22px 23px 20px;border-radius:14px;
+ border:1px solid rgba(var(--glass-accent),.2);
+ background:radial-gradient(ellipse at 100% 0%,rgba(var(--glass-accent),.13),transparent 65%),linear-gradient(135deg,rgba(47,45,68,.8),rgba(26,28,42,.92));
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+ box-shadow:inset 0 1px 0 #ffffff10,inset 0 -1px 0 #00000030,0 8px 20px #00000020,0 2px 4px #00000016;
+ transition:border-color 220ms ease,box-shadow 220ms ease,background 220ms ease;
+}
+.stats .stat:nth-child(2){--glass-accent:109,157,255}
+.stats .stat:nth-child(3){--glass-accent:153,146,236}
+.stats .stat:nth-child(4){--glass-accent:115,178,239}
+.stats .stat::before{
+ content:'';position:absolute;inset:0 15% auto;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(var(--glass-accent),.6),transparent);pointer-events:none;
+}
+.stats .stat::after{
+ content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(120deg,#ffffff07,transparent 45%,rgba(var(--glass-accent),.025));
+}
+.stats .statlabel{font-size:13px;color:#c4c2d7;line-height:1.4;gap:10px;min-height:32px}
+.stats .metric-icon{width:31px;height:31px;flex-shrink:0;border-radius:9px;color:rgb(var(--glass-accent));border:1px solid rgba(var(--glass-accent),.24);background:linear-gradient(145deg,rgba(var(--glass-accent),.16),rgba(var(--glass-accent),.045));box-shadow:inset 0 1px 0 #ffffff13,0 3px 9px #00000015}
+.stats .metric-icon svg{width:16px;height:16px}
+.stats .statvalue{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-1.1px;color:#f5f3ff;margin:19px 0 16px;line-height:1.15;text-shadow:0 1px 8px rgba(var(--glass-accent),.09)}
+.stats .stat>small{font-size:12px;color:#9d9db6;line-height:1.6}
+@media(hover:hover) and (pointer:fine){
+ .stats .stat:hover{border-color:rgba(var(--glass-accent),.4);box-shadow:inset 0 1px 0 #ffffff1c,inset 0 -1px 0 #00000020,0 10px 26px #0000002c,0 0 20px rgba(var(--glass-accent),.055)}
+}
+@media(max-width:1150px){.stats{gap:13px}.stats .stat{padding:18px}.stats .statlabel{font-size:12px}.stats .statvalue{font-size:31px}.stats .stat>small{font-size:11px}}
+@media(max-width:740px){.stats{gap:11px}.stats .stat{padding:17px 15px;border-radius:12px}.stats .statlabel{font-size:12px;min-height:34px;gap:7px}.stats .metric-icon{width:26px;height:26px;border-radius:7px}.stats .metric-icon svg{width:14px;height:14px}.stats .statvalue{font-size:29px;margin:16px 0 12px}.stats .stat>small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.stats .stat{transition:none}}

@@ -1,0 +1,24 @@
+#sidebarToggle{display:flex;align-items:center;justify-content:center;width:36px;height:36px;min-height:36px;padding:8px;background:transparent;border:1px solid #303245;border-radius:8px;color:#b9b5cf;flex-shrink:0}
+#sidebarToggle svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round}
+#sidebarToggle:hover{background:#282438;border-color:#66517d;color:#dfd2ff}
+#workspaceSidebar[hidden]{display:none!important}
+main{transition:margin-left 220ms cubic-bezier(.2,.75,.25,1)}
+.sidebar-collapsed main{margin-left:0}
+@media(prefers-reduced-motion:reduce){main{transition:none}}
+#workspaceSidebar .brand,#workspaceSidebar .workspace,#workspaceSidebar .sidebottom{flex-shrink:0}
+#workspaceSidebar .workspace{margin-top:26px;margin-bottom:22px}
+#workspaceSidebar{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#393347 transparent}
+#nav{flex-shrink:0;min-height:0;padding-right:0}
+.nav-group+.nav-group{border-top:1px solid #272737;margin-top:16px;padding-top:16px}
+.nav-group-title{padding:0 14px 10px;color:#81839b;font-size:10px;font-weight:600;letter-spacing:1.15px;text-transform:uppercase}
+.nav-group-links a{margin-bottom:3px}
+#workspaceSidebar .sidebottom{padding-top:18px}
+@media(max-width:740px){
+ #workspaceSidebar{overflow-y:visible}
+ #nav{overflow-x:auto;overflow-y:hidden;align-items:flex-start;padding-right:0;gap:16px}
+ .nav-group{flex-shrink:0}
+ .nav-group+.nav-group{border-top:0;border-left:1px solid #303044;margin:0;padding:0 0 0 16px}
+ .nav-group-title{padding:0 10px 7px;font-size:9px;letter-spacing:.8px}
+ .nav-group-links{display:flex;gap:4px}
+ .nav-group-links a{margin-bottom:0}
+}
